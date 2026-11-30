@@ -59,13 +59,17 @@ The impact depends on which component is unhealthy. The default cluster pod netw
 
 ## Mitigation
 
-1. Identify the unhealthy networking component using the NetworkAddonsConfig status conditions.
-2. Check the affected DaemonSet and compare desired, current, and ready pod counts.
-3. Identify missing or unhealthy pods and the nodes where they should be scheduled.
-4. Investigate pod events, container logs, node health, resource availability, image availability, and scheduling constraints.
-5. If CNAO configuration changes keep reverting, investigate the parent HyperConverged CR and make changes through the supported configuration interface.
-6. Allow the operator to reconcile the resources after resolving the underlying issue.
-7. Verify that the NetworkAddonsConfig resource and affected networking components return to a healthy state.
+Perform the troubleshooting steps outlined above to identify the affected networking component and determine the underlying cause of the issue. Based on the findings, implement the appropriate corrective actions to restore the component to a healthy state and ensure that all associated workloads are running as expected.
+
+After applying the corrective actions, verify that:
+
+- All relevant NetworkAddonsConfig conditions are healthy.
+
+- The affected DaemonSets have the expected number of desired, current, and available pods.
+
+- All associated pods are in a healthy and ready state.
+
+- No recurring reconciliation errors or degraded conditions are reported by the HyperConverged operator.
 
 ## Related Alerts
 
